@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "letta-notebook"
+version = "0.1.0"
+description = "Memory-first AI agent for Jupyter Notebooks with cross-notebook shared memory"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+keywords = ["jupyter", "notebook", "ai", "agent", "letta", "memory", "llm"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: Jupyter",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "litellm>=1.40.0",
+    "nbformat>=5.9.0",
+    "ipywidgets>=8.0.0",
+    "ipython>=8.0.0",
+    "rich>=13.0.0",
+    "pydantic>=2.0.0",
+    "filelock>=3.12.0",
+]
+
+[project.optional-dependencies]
+letta = ["letta-client>=0.1.0"]
+all = ["letta-client>=0.1.0", "ipynbname>=2024.1.0"]
+
+[tool.setuptools.packages.find]
+include = ["letta_notebook*"]
